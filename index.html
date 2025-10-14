@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPA SMP – Semester 2 | Usaha & Energi • Getaran & Gelombang • Bumi & Mitigasi</title>
+  <meta name="description" content="Website materi IPA Semester 2: Usaha & Energi, Getaran & Gelombang, Bumi & Mitigasi – lengkap definisi, rumus, contoh, tabel ringkas, dan kuis interaktif. Tanpa PDF placeholder." />
+  <style>
+    :root{
+      --bg: #0b0f14; /* dark base */
+      --fg: #e7f0ff;
+      --muted: #9bb0c4;
+      --card: #101826;
+      --accent: #6ee7ff; /* neon cyan */
+      --accent-2: #b388ff; /* neon purple */
+      --ok: #00d48a;
+      --warn: #ffcf5a;
+      --bad: #ff6b6b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";background:var(--bg);color:var(--fg);}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:50;background:linear-gradient(120deg,rgba(20,28,38,.9),rgba(14,22,32,.85));
+      border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter: blur(8px);
+    }
+    .wrap{max-width:1200px;margin:auto;padding:16px}
+    .row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+    .brand .logo{width:36px;height:36px;border-radius:12px;background:conic-gradient(from 120deg,var(--accent),var(--accent-2),#7cfeff,var(--accent));box-shadow:0 0 24px rgba(110,231,255,.45)}
+    .brand span{font-size:1.05rem}
+    .controls{display:flex;gap:8px;align-items:center}
+    .search{position:relative}
+    .search input{width:260px;max-width:58vw;background:var(--card);border:1px solid rgba(255,255,255,.08);color:var(--fg);padding:10px 12px 10px 36px;border-radius:12px;outline:none}
+    .search .icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.7}
+    .btn{background:linear-gradient(120deg,rgba(110,231,255,.2),rgba(179,136,255,.2));color:var(--fg);border:1px solid rgba(255,255,255,.08);padding:10px 14px;border-radius:12px;cursor:pointer}
+    .btn:hover{filter:brightness(1.08)}
+
+    /* Layout */
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:16px;max-width:1200px;margin:18px auto;padding:0 16px}
+    @media (max-width: 980px){.layout{grid-template-columns:1fr}}
+
+    /* Sidebar */
+    aside{position:sticky;top:74px;align-self:start;background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;box-shadow:var(--shadow)}
+    .toc{padding:14px}
+    .toc h3{margin:4px 0 10px;font-size:14px;opacity:.8}
+    .toc a{display:flex;gap:10px;align-items:center;padding:10px 10px;border-radius:12px;color:var(--fg);text-decoration:none;border:1px solid transparent}
+    .toc a:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.06)}
+    .toc small{opacity:.7}
+
+    /* Main */
+    main{display:flex;flex-direction:column;gap:16px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+    .hero{position:relative;overflow:hidden}
+    .hero .bgfx{position:absolute;inset:-2px;background:radial-gradient(900px 200px at -10% -20%,rgba(110,231,255,.25),transparent),radial-gradient(800px 260px at 120% -10%,rgba(179,136,255,.22),transparent);filter:blur(16px);pointer-events:none}
+    .hero h1{margin:6px 0 8px;font-size:26px}
+    .hero p{margin:0;opacity:.85}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .tag{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);padding:6px 10px;border-radius:999px;font-size:12px}
+
+    details{border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.02);}
+    details+details{margin-top:12px}
+    summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;align-items:center;gap:10px}
+    summary::-webkit-details-marker{display:none}
+    .summary-chip{font-size:12px;opacity:.8;border:1px solid rgba(255,255,255,.1);padding:4px 8px;border-radius:999px}
+    .topic{padding:0 16px 16px}
+
+    .grid{display:grid;gap:12px}
+    @media (min-width: 980px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
+
+    table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+    thead th{background:rgba(255,255,255,.04);text-align:left;padding:10px;font-size:13px}
+    tbody td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:top}
+    code,kbd{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:8px}
+
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04)}
+    .mono{font-variant-numeric:tabular-nums}
+
+    .quiz{margin-top:8px;border:1px dashed rgba(255,255,255,.15);border-radius:12px;padding:12px}
+    .quiz h4{margin:0 0 8px}
+    .quiz .opt{display:block;margin:6px 0;padding:8px 10px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.03);cursor:pointer}
+    .quiz .opt.correct{outline:2px solid var(--ok)}
+    .quiz .opt.wrong{outline:2px solid var(--bad)}
+    .quiz .result{margin-top:8px;font-weight:700}
+
+    .footer{opacity:.7;font-size:12px;text-align:center;padding:20px}
+
+    .hide{display:none !important}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="row">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <span>IPA SMP • Semester 2</span>
+        </div>
+        <div class="controls">
+          <div class="pill mono" id="progressPill">Progres: 0%</div>
+          <button class="btn" id="modeBtn" title="Toggle tema">🌗 Tema</button>
+          <div class="search">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="searchInput" placeholder="Cari topik, kata kunci, atau rumus…"/>
+          </div>
+          <button class="btn" onclick="window.print()">🖨️ Cetak</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <div class="toc" id="toc"></div>
+    </aside>
+
+    <main>
+      <section class="card hero">
+        <div class="bgfx"></div>
+        <h1>Semester 2: Usaha & Energi • Getaran & Gelombang • Bumi & Mitigasi</h1>
+        <p>Semua konten otomatis di-render dari <em>data</em> internal. Tidak ada placeholder PDF, tidak ada “jumlah halaman” palsu. Cukup klik babnya, belajar, dan coba kuisnya. Progress tersimpan lokal.</p>
+        <div class="tags">
+          <span class="tag">🎯 Definisi tegas</span>
+          <span class="tag">🧮 Rumus & contoh</span>
+          <span class="tag">🧪 Kuis cepat</span>
+          <span class="tag">📊 Tabel ringkas</span>
+        </div>
+      </section>
+
+      <section id="content"></section>
+
+      <div class="footer">© 2025 • Purwaverse • IPA Semester 2 • No-PDF UI • Local-only content</div>
+    </main>
+  </div>
+
+<script>
+  // ======== DATA KONTEN (otomatis, tanpa upload) ========
+  const DATA = [
+    {
+      id: 'bab4',
+      icon: '⚡',
+      title: 'Bab 4. Usaha & Energi',
+      desc: 'Konsep usaha, berbagai bentuk energi, kekekalan energi, daya dan efisiensi, serta sumber energi terbarukan.',
+      topics: [
+        {
+          id:'4-1',
+          title:'4.1 Konsep Usaha',
+          def: 'Usaha adalah hasil kali gaya dan perpindahan pada arah gaya (W = F · s · cos θ).',
+          table:[
+            ['Besaran','Simbol','Satuan (SI)','Keterangan'],
+            ['Usaha','W','J (joule)','Energi yang dipindahkan oleh gaya'],
+            ['Gaya','F','N (newton)','Interaksi yang menyebabkan perubahan gerak'],
+            ['Perpindahan','s','m (meter)','Jarak lurus dalam arah gaya'],
+            ['Sudut','θ','derajat/radian','Sudut antara F dan s']
+          ],
+          example:{
+            text:'Sebuah kotak ditarik dengan gaya 50 N sejauh 4 m pada arah gaya (θ = 0°). Berapa usaha? ',
+            steps:[
+              'Diketahui: F = 50 N, s = 4 m, θ = 0° ⇒ cos θ = 1',
+              'Rumus: W = F · s · cos θ',
+              'Perhitungan: W = 50 · 4 · 1 = 200 J'
+            ],
+            answer:'200 joule'
+          },
+          quiz:{
+            q:'Gaya 10 N menggeser benda 3 m dengan θ=60°. Usaha?',
+            options:['15 J','30 J','60 J','150 J'],
+            correctIndex:0,
+            explain:'W = F s cos60° = 10·3·0.5 = 15 J (jawaban benar: 15 J).'
+          }
+        },
+        {
+          id:'4-2',
+          title:'4.2 Energi Kinetik & Potensial',
+          def:'Energi kinetik adalah energi gerak (Ek = 1/2 m v²). Energi potensial gravitasi adalah energi karena posisi (Ep = m g h).',
+          table:[
+            ['Jenis Energi','Rumus','Satuan','Catatan'],
+            ['Kinetik (Ek)','1/2 m v²','J','Bergantung massa & kecepatan'],
+            ['Potensial (Ep)','m g h','J','Bergantung massa & ketinggian'],
+            ['Mekanik (Em)','Ek + Ep','J','Di lintasan konservatif, Em konstan']
+          ],
+          example:{
+            text:'Bola 0,2 kg bergerak 10 m/s di ketinggian 5 m (g≈10). Hitung Ek, Ep, dan Em.',
+            steps:[
+              'Ek = 1/2·0,2·10² = 10 J',
+              'Ep = 0,2·10·5 = 10 J',
+              'Em = Ek + Ep = 20 J'
+            ],
+            answer:'Ek=10 J, Ep=10 J, Em=20 J'
+          },
+          quiz:{
+            q:'Massa 1 kg di ketinggian 2 m (g≈10). Ep?',
+            options:['2 J','10 J','20 J','200 J'],
+            correctIndex:2,
+            explain:'Ep = mgh = 1·10·2 = 20 J.'
+          }
+        },
+        {
+          id:'4-3',
+          title:'4.3 Kekekalan Energi Mekanik',
+          def:'Pada sistem tanpa gaya non-konservatif signifikan (seperti gesekan), energi mekanik total (Em) tetap: Ek1+Ep1=Ek2+Ep2.',
+          table:[
+            ['Konsep','Makna'],
+            ['Tertutup (ideal)','Tidak ada energi hilang sebagai panas/suara'],
+            ['Konservatif','Gaya yang usahanya hanya bergantung posisi awal-akhir'],
+            ['Konversi energi','Ek ↔ Ep namun Em konstan']
+          ],
+          example:{
+            text:'Benda meluncur dari puncak h=8 m tanpa gesekan. Kecepatan di dasar?',
+            steps:[
+              'Em awal = Ep = mgh',
+              'Em akhir = Ek = 1/2 m v²',
+              'mgh = 1/2 m v² ⇒ v = √(2gh) ≈ √(2·10·8) ≈ √160 ≈ 12,65 m/s'
+            ],
+            answer:'≈ 12,6 m/s'
+          },
+          quiz:{
+            q:'Jika gesekan ada, pernyataan yang benar:',
+            options:['Em tetap 100%','Ek bertambah tanpa batas','Sebagian Em berubah jadi panas','Ep tidak pernah berubah'],
+            correctIndex:2,
+            explain:'Gesekan mengubah sebagian energi mekanik jadi panas/suara.'
+          }
+        },
+        {
+          id:'4-4',
+          title:'4.4 Daya & Efisiensi',
+          def:'Daya adalah laju usaha/energi per waktu (P = W/t). Efisiensi adalah perbandingan output terhadap input energi (η = E_out/E_in × 100%).',
+          table:[
+            ['Besaran','Rumus','Satuan','Keterangan'],
+            ['Daya (P)','W/t atau E/t','W (watt)','Seberapa cepat energi dipakai'],
+            ['Efisiensi (η)','E_out/E_in ×100%','%','Selalu ≤ 100%'],
+          ],
+          example:{
+            text:'Mesin memakai 1000 J untuk menghasilkan 700 J dalam 5 s.',
+            steps:[
+              'P = E_in / t = 1000/5 = 200 W',
+              'η = 700/1000 ×100% = 70%'
+            ],
+            answer:'P=200 W; η=70%'
+          },
+          quiz:{
+            q:'Lampu 60 W menyala 10 s. Energi yang dipakai?',
+            options:['6 J','60 J','600 J','6000 J'],
+            correctIndex:2,
+            explain:'E = P·t = 60·10 = 600 J.'
+          }
+        },
+        {
+          id:'4-5',
+          title:'4.5 Sumber Energi Terbarukan',
+          def:'Energi terbarukan adalah sumber energi yang dapat dipulihkan secara alami dalam skala waktu manusia (matahari, angin, air, biomassa, panas bumi).',
+          table:[
+            ['Sumber','Kelebihan','Keterbatasan','Contoh Pemanfaatan'],
+            ['Surya','Bersih, luas','Intermiten, butuh lahan','PLTS atap, kalkulator'],
+            ['Angin','Emisi rendah','Butuh lokasi berangin','PLTB, pompa angin'],
+            ['Air','Stabil di daerah sungai','Dampak ekologi','PLTA, mikrohidro'],
+            ['Biomassa','Daur ulang limbah','Emisi pembakaran','Biogas, pelet'],
+            ['Panas bumi','Baseload, stabil','Butuh area geotermal','PLTP']
+          ],
+          example:{
+            text:'Rancang kombinasi energi sekolah: siang PLTS, malam PLTA mikro.',
+            steps:[
+              'Analisis profil beban harian',
+              'Sizing panel & turbin kecil',
+              'Simpan energi (baterai) dan safety'
+            ],
+            answer:'Hibrida surya–air menstabilkan suplai.'
+          },
+          quiz:{
+            q:'Yang termasuk energi terbarukan:',
+            options:['Batu bara','Minyak bumi','Panas bumi','Uranium'],
+            correctIndex:2,
+            explain:'Panas bumi diperbarui oleh proses geologis.'
+          }
+        }
+      ]
+    },
+    {
+      id: 'bab5',
+      icon: '🌊',
+      title: 'Bab 5. Getaran & Gelombang',
+      desc: 'Getaran harmonis sederhana, gelombang bunyi & cahaya, spektrum EM, dan aplikasinya.',
+      topics: [
+        { id:'5-1', title:'5.1 Getaran Harmonis',
+          def:'Getaran harmonis sederhana adalah gerak bolak-balik di sekitar titik keseimbangan dengan gaya pemulih sebanding simpangan (F = -kx).',
+          table:[
+            ['Besaran','Rumus','Arti'],
+            ['Periode (T)','T = 1/f','Waktu 1 siklus'],
+            ['Frekuensi (f)','f = 1/T','Siklus per detik (Hz)'],
+            ['Kecepatan sudut (ω)','ω = 2πf','Rad/s']
+          ],
+          example:{
+            text:'Pegas k=100 N/m digantung massa 0,25 kg. Periode? (g diabaikan untuk rumus pegas)',
+            steps:[
+              'T = 2π √(m/k)',
+              'T = 2π √(0,25/100) = 2π √0,0025 = 2π·0,05 ≈ 0,314 s'
+            ],
+            answer:'≈ 0,314 s'
+          },
+          quiz:{
+            q:'Jika T = 0,5 s, maka f = ?',
+            options:['0,5 Hz','1 Hz','2 Hz','π Hz'],
+            correctIndex:2,
+            explain:'f = 1/T = 1/0,5 = 2 Hz.'
+          }
+        },
+        { id:'5-2', title:'5.2 Gelombang Bunyi',
+          def:'Bunyi adalah gelombang mekanik longitudinal yang memerlukan medium. Cepat rambat: v = λ f.',
+          table:[
+            ['Medium','Kecepatan rata-rata (≈)','Catatan'],
+            ['Udara (25°C)','≈ 340 m/s','Dipengaruhi suhu, kelembapan'],
+            ['Air','≈ 1500 m/s','Lebih cepat dari udara'],
+            ['Padat (baja)','≈ 5000 m/s','Paling cepat']
+          ],
+          example:{
+            text:'Jika frekuensi 170 Hz di udara, berapa panjang gelombang?',
+            steps:[
+              'λ = v/f = 340/170 = 2 m'
+            ],
+            answer:'2 m'
+          },
+          quiz:{
+            q:'Bunyi tidak dapat merambat di:',
+            options:['Udara','Air','Vakum','Baja'],
+            correctIndex:2,
+            explain:'Bunyi butuh medium, vakum tidak menyediakan medium.'
+          }
+        },
+        { id:'5-3', title:'5.3 Gelombang Cahaya',
+          def:'Cahaya adalah gelombang elektromagnetik transvers yang dapat merambat di vakum dengan c ≈ 3×10⁸ m/s.',
+          table:[
+            ['Fenomena','Deskripsi'],
+            ['Pemantulan','Cahaya memantul; sudut datang = sudut pantul'],
+            ['Pembiasan','Perubahan arah karena beda indeks bias'],
+            ['Interferensi/Difraksi','Pola superposisi & lenturan melewati celah']
+          ],
+          example:{
+            text:'Indeks bias air ~1,33. Snellius: n1 sin θ1 = n2 sin θ2.',
+            steps:[
+              'Jika θ1=30° di udara (n≈1), sin θ2 = (1/1,33) sin30°',
+              'sin θ2 ≈ 0,376 ⇒ θ2 ≈ 22°'
+            ],
+            answer:'≈ 22°'
+          },
+          quiz:{
+            q:'Kecepatan cahaya tertinggi berada pada:',
+            options:['Kaca','Air','Udara','Vakum'],
+            correctIndex:3,
+            explain:'c maksimum di vakum.'
+          }
+        },
+        { id:'5-4', title:'5.4 Spektrum Elektromagnetik',
+          def:'Spektrum elektromagnetik mencakup gelombang radio, mikro, inframerah, cahaya tampak, ultraviolet, sinar-X, hingga gamma, tersusun menurut frekuensi/energi.',
+          table:[
+            ['Rentang','Kegunaan','Risiko'],
+            ['Radio','Komunikasi','Aman dosis rendah'],
+            ['Mikro','Wi‑Fi, microwave','Pemanasan jaringan'],
+            ['IR','Sensor, termal','Paparan panas'],
+            ['Tampak','Penglihatan','Relatif aman'],
+            ['UV','Sterilisasi','Dapat merusak sel kulit'],
+            ['X‑Ray','Medis','Iradiasi, perlu proteksi'],
+            ['Gamma','Nuklir/medis','Sangat penetratif']
+          ],
+          example:{
+            text:'Urutkan dari energi terendah ke tertinggi.',
+            steps:[
+              'Radio → Mikro → IR → Tampak → UV → X → Gamma'
+            ],
+            answer:'Radio…Gamma (menaik)'
+          },
+          quiz:{
+            q:'Yang berenergi paling tinggi:',
+            options:['UV','IR','X‑Ray','Radio'],
+            correctIndex:2,
+            explain:'Energi ∝ frekuensi. X‑Ray > UV > tampak > IR > mikro > radio.'
+          }
+        },
+        { id:'5-5', title:'5.5 Aplikasi Teknologi',
+          def:'Konsep gelombang dipakai pada sonar, USG, serat optik, komunikasi nirkabel, dan teknologi laser.',
+          table:[
+            ['Teknologi','Konsep Gelombang','Manfaat'],
+            ['USG','Gelombang ultrasonik','Diagnostik medis'],
+            ['Serat optik','Pemantulan total internal','Internet cepat'],
+            ['Radar/Sonar','Pantulan gelombang','Navigasi & deteksi']
+          ],
+          example:{
+            text:'Mengapa serat optik butuh sudut kritis?',
+            steps:[
+              'Agar cahaya tetap terpantul total di dalam medium indeks tinggi'
+            ],
+            answer:'Menjamin transmisi tanpa bocor.'
+          },
+          quiz:{
+            q:'Yang memanfaatkan pantulan total internal:',
+            options:['Radio','USG','Serat optik','Speaker'],
+            correctIndex:2,
+            explain:'Serat optik memandu cahaya via pantulan total internal.'
+          }
+        }
+      ]
+    },
+    {
+      id: 'bab6',
+      icon: '🌋',
+      title: 'Bab 6. Bumi & Mitigasi',
+      desc: 'Struktur bumi, gempa & mitigasi risiko bencana.',
+      topics: [
+        { id:'6-1', title:'6.1 Struktur Lapisan Bumi',
+          def:'Bumi tersusun atas kerak, mantel, inti luar (cair), dan inti dalam (padat).',
+          table:[
+            ['Lapisan','Fase','Ciri'],
+            ['Kerak','Padat','Tipis, tempat kita hidup'],
+            ['Mantel','Padat plastis','Konveksi menggerakkan lempeng'],
+            ['Inti luar','Cair','Pembentuk medan magnet'],
+            ['Inti dalam','Padat','Sangat panas & bertekanan']
+          ],
+          example:{
+            text:'Hubungan konveksi mantel dan lempeng tektonik.',
+            steps:[
+              'Arus konveksi mendorong lempeng bergerak → terbentuk batas lempeng & gempa'],
+            answer:'Konveksi → pergeseran lempeng → gempa/gunung api.'
+          },
+          quiz:{
+            q:'Lapisan yang cair adalah:',
+            options:['Kerak','Mantel','Inti luar','Inti dalam'],
+            correctIndex:2,
+            explain:'Inti luar bersifat cair.'
+          }
+        },
+        { id:'6-2', title:'6.2 Gempa Bumi & Mitigasi',
+          def:'Gempa bumi adalah getaran kerak bumi akibat pelepasan energi. Mitigasi adalah upaya mengurangi dampak risiko sebelum, saat, dan setelah bencana.',
+          table:[
+            ['Tahap','Tindakan Kunci'],
+            ['Pra‑bencana','Edukasi, jalur evakuasi, bangunan tahan gempa'],
+            ['Saat bencana','Drop‑Cover‑Hold, jauhi kaca, matikan listrik/gas'],
+            ['Pasca‑bencana','Evakuasi terarah, P3K, informasi resmi']
+          ],
+          example:{
+            text:'Rencana evakuasi sekolah.',
+            steps:[
+              'Simulasi rutin, titik kumpul, perlengkapan darurat'],
+            answer:'Prosedur jelas mengurangi kepanikan.'
+          },
+          quiz:{
+            q:'“Drop‑Cover‑Hold” dilakukan pada tahap:',
+            options:['Pra‑bencana','Saat bencana','Pasca‑bencana','Tidak relevan'],
+            correctIndex:1,
+            explain:'Itu protokol saat terjadi gempa.'
+          }
+        }
+      ]
+    }
+  ];
+
+  // ======== RENDER ========
+  const qs = (s,el=document)=>el.querySelector(s);
+  const qsa = (s,el=document)=>[...el.querySelectorAll(s)];
+  const contentEl = qs('#content');
+  const tocEl = qs('#toc');
+  const searchInput = qs('#searchInput');
+  const progressPill = qs('#progressPill');
+
+  // Build TOC
+  function renderTOC(){
+    tocEl.innerHTML = '<h3>Daftar Isi</h3>' + DATA.map(b=>`<a href="#${b.id}">${b.icon}<strong>${b.title}</strong></a><small>${b.desc}</small>`).join('');
+  }
+
+  // Card builder for each Bab
+  function renderContent(){
+    contentEl.innerHTML = DATA.map(b=>{
+      const topicsHTML = b.topics.map(t=>topicDetailsHTML(b.id,t)).join('');
+      return `<article class="card" id="${b.id}">
+        <h2>${b.icon} ${b.title}</h2>
+        <p style="opacity:.85;margin-top:-6px;margin-bottom:10px">${b.desc}</p>
+        ${topicsHTML}
+      </article>`
+    }).join('');
+  }
+
+  function topicDetailsHTML(babId, t){
+    const table = tableHTML(t.table);
+    const steps = t.example.steps.map(s=>`<li>${s}</li>`).join('');
+    const quizId = `${babId}-${t.id}-quiz`;
+    return `<details data-topic="${t.title}" open>
+      <summary><span>${t.title}</span> <span class="summary-chip">Ringkasan & Kuis</span></summary>
+      <div class="topic grid grid-2">
+        <div class="card" style="background:rgba(255,255,255,.02)">
+          <h3>Definisi</h3>
+          <p>${t.def}</p>
+          <h3>Ringkasan Konsep</h3>
+          ${table}
+        </div>
+        <div class="card" style="background:rgba(255,255,255,.02)">
+          <h3>Contoh Soal</h3>
+          <p>${t.example.text}</p>
+          <ol>${steps}</ol>
+          <p><strong>Jawaban:</strong> ${t.example.answer}</p>
+          <div class="quiz" id="${quizId}">
+            <h4>Latihan Cepat</h4>
+            <p>${t.quiz.q}</p>
+            ${t.quiz.options.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}
+            <div class="result mono"></div>
+          </div>
+        </div>
+      </div>
+    </details>`
+  }
+
+  function tableHTML(rows){
+    if(!rows||!rows.length) return '';
+    const [head,...body] = rows;
+    return `<div class="tablewrap"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+
+  // ======== QUIZ LOGIC + PROGRESS ========
+  const KEY = 'ipa_sem2_progress_v1';
+  let progress = JSON.parse(localStorage.getItem(KEY)||'{}');
+
+  function bindQuizzes(){
+    DATA.forEach(b=>{
+      b.topics.forEach(t=>{
+        const id = `${b.id}-${t.id}-quiz`;
+        const box = qs('#'+id);
+        if(!box) return;
+        const result = qs('.result', box);
+        qsa('.opt', box).forEach(btn=>{
+          btn.addEventListener('click', ()=>{
+            const i = parseInt(btn.dataset.i,10);
+            const correct = (i === t.quiz.correctIndex);
+            qsa('.opt', box).forEach(o=>o.classList.remove('correct','wrong'));
+            btn.classList.add(correct?'correct':'wrong');
+            result.textContent = correct ? 'Benar ✔️' : 'Kurang tepat. '+t.quiz.explain;
+            // Save progress
+            progress[id] = correct ? 1 : (progress[id]||0);
+            localStorage.setItem(KEY, JSON.stringify(progress));
+            updateProgressPill();
+          });
+        });
+      });
+    });
+  }
+
+  function updateProgressPill(){
+    const total = DATA.reduce((acc,b)=>acc + b.topics.length, 0);
+    const done = Object.keys(progress).filter(k=>progress[k]===1).length;
+    const pct = Math.round(done/total*100);
+    progressPill.textContent = `Progres: ${pct}%`;
+  }
+
+  // ======== SEARCH ========
+  function doSearch(q){
+    const terms = q.toLowerCase().trim().split(/\\s+/).filter(Boolean);
+    qsa('article details').forEach(d=>{
+      const hay = d.getAttribute('data-topic').toLowerCase();
+      const show = terms.every(t=>hay.includes(t));
+      d.classList.toggle('hide', !show && terms.length>0);
+    });
+  }
+
+  // ======== THEME ========
+  const MODE_KEY = 'ipa_sem2_mode';
+  function applyMode(){
+    const mode = localStorage.getItem(MODE_KEY)||'dark';
+    if(mode==='light'){
+      document.documentElement.style.setProperty('--bg','#f7f9fc');
+      document.documentElement.style.setProperty('--fg','#0b0f14');
+      document.documentElement.style.setProperty('--muted','#42566b');
+      document.documentElement.style.setProperty('--card','#ffffff');
+    } else {
+      document.documentElement.style.setProperty('--bg','#0b0f14');
+      document.documentElement.style.setProperty('--fg','#e7f0ff');
+      document.documentElement.style.setProperty('--muted','#9bb0c4');
+      document.documentElement.style.setProperty('--card','#101826');
+    }
+  }
+
+  // ======== INIT ========
+  function init(){
+    renderTOC();
+    renderContent();
+    bindQuizzes();
+    updateProgressPill();
+    applyMode();
+
+    // events
+    searchInput.addEventListener('input', e=>doSearch(e.target.value));
+    document.getElementById('modeBtn').addEventListener('click', ()=>{
+      const cur = localStorage.getItem(MODE_KEY)||'dark';
+      const next = cur==='dark' ? 'light' : 'dark';
+      localStorage.setItem(MODE_KEY,next);
+      applyMode();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
