@@ -1,22 +1,26 @@
-# IPA Semester 2 – Static Site
-This is a static HTML site (no build tools). Open `index.html` directly, or deploy to any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
+# Science2 — Virtual Science Lab
 
-## Files
-- `index.html` – the entire site
-- No external assets required
+Virtual science lab simulations and learning material for Grade 8, Semester 2 (IPA Kelas 8 Semester 2), SMPN 2 Karangtengah.
 
-## Quick Deploy
-### GitHub Pages (GUI)
-1. Create a repo → Upload `index.html`.
-2. Settings → Pages → Deploy from branch: `main`, folder: `/root`.
-3. Wait for the URL.
+**Live demo:** https://science2.vercel.app
 
-### Netlify (Drag & Drop)
-- Go to app.netlify.com → New site from drag & drop → drop the folder.
+## Contents
 
-### Vercel (Import)
-- Import from GitHub or drag folder → Framework: `Other` → Build command: none → Output: `/`.
+- **Bab 4 — Usaha & Energi:** work, power, potential and kinetic energy, with worked examples
+- **Bab 5 — Getaran & Gelombang:** vibration, frequency, period, wave speed, and sound
+- **Bab 6 — Bumi & Mitigasi Bencana:** earth structure and disaster mitigation
 
-### Cloudflare Pages
-- Create a project → Upload → Build command: none → Output: `/`.
+## Features
 
+- Definitions, formula tables, and worked examples for each chapter
+- Quick quizzes to check understanding
+- Learning progress tracking stored in the browser
+- Search, dark/light theme, and print-friendly layout
+
+## Tech stack
+
+Single-file static site: HTML · CSS · JavaScript. No build tools or external assets required.
+
+## Running locally
+
+Open `index.html` directly in a browser, or deploy the repository root to any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
